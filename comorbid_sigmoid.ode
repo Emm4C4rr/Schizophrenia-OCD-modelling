@@ -1,5 +1,4 @@
 # Comorbid model 2: Wilson-Cowan style sigmoid S() on the coupling terms + f_mu term
-# Renamed for XPP: T->th (t is time), i->ci, e->ea, delta->dl (XPP is case-insensitive)
 
 # parameters
 par ci=2, b11=1.2, b12=1.2, b2=1.2
