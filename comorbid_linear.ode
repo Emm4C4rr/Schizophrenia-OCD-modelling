@@ -1,0 +1,29 @@
+# Comorbid model 1: linear coupling + f_mu term
+# Renamed for XPP: T->th (t is time), i->ci, e->ea, delta->dl (XPP is case-insensitive)
+
+# parameters
+par ci=2, b11=1.2, b12=1.2, b2=1.2
+par g=0.7, h=0.7, k=1, j=1
+par l=1.4, m=0.55, n=1.4, ea=1.4, z=0.0
+par mu=0.1, w=0.7, u=0, y=0
+
+# sigmoid-like term
+fmu(x,dl)=1/(exp(-mu*(x-dl))+1)-0.5
+
+# O=OFC, A=Amygdala, C=ACC, th=Thalamus, V=Ventral str., D=Dorsal str., P=DLPFC, dl=VTA
+o'=-z*o + m*(a+th) + fmu(o,dl)
+a'=-ea*a - ci*(o+c) + m*(th+dl) + fmu(a,dl)
+c'=-l*c + m*(o+th+a) + w*p + fmu(c,dl)
+th'=-n*th + m*(o+c+p+a+v+d) + fmu(th,dl)
+v'=-n*v + b11*o + j*d + b2*a + m*th + y*c - g*dl + fmu(v,dl)
+d'=-n*d + b12*o + b2*a + m*(th+p) + k*v + y*c - h*dl + fmu(d,dl)
+p'=-n*p + m*(o+th) + u*c + fmu(p,dl)
+dl'=-n*dl + m*(o+c+a+th+v)
+
+init o=0,a=0,c=0,th=0,v=0,d=0,p=0,dl=0
+
+# numerics / plotting (bifurcation parameter: z)
+@ total=1000, dt=0.05, method=rungekutta, bounds=100000
+@ xp=t, yp=o, xlo=0, xhi=500, ylo=-100, yhi=100
+@ autoxmin=0, autoxmax=0.15, autoymin=-100, autoymax=100
+done
