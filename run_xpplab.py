@@ -37,4 +37,8 @@ plt.title("OFC bifurcation diagram (linear model)")
 plot_ofc_bifurcation(ode_file = "comorbid_sigmoid.ode")
 plt.title("OFC bifurcation diagram (sigmoid model)")
 
+# Model 3: peicewise linear coupling
+plot_ofc_bifurcation(ode_file = "comorbid_pwl.ode")
+plt.title("OFC bifurcation diagram (piecewise model)")
+
 plt.show()
