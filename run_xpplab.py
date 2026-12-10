@@ -10,8 +10,6 @@ def plot_ofc_bifurcation(ode_file):
     # AUTO bifurcation diagram
     m.parameters["z"] = 0
     d = m.auto.equilibria("z", parmax=0.15)
-    d.special()
-    m.auto.diagram.plot("O")
 
     try:
         hb = d.first("HB")
@@ -25,6 +23,7 @@ def plot_ofc_bifurcation(ode_file):
             m.auto.diagram.plot("O")
     except Exception as exc:
         print(f"Periodic continuation skipped/failed: {exc}")
+        m.auto.diagram.plot("O")
 
     plt.xlabel("OFC self inhibition (z)")
     plt.ylabel("OFC activity (O)")
