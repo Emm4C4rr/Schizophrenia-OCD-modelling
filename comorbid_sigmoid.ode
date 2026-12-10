@@ -5,10 +5,11 @@ par ci=2, b11=1.2, b12=1.2, b2=1.2
 par g=0.7, h=0.7, k=1, j=1
 par l=1.4, m=1, n=1.4, ea=1.4, z=0.0
 par mu=0.1, w=0.7, u=0, y=0
-par beta=15, thres=0.5
+par beta=0.00889 # 4/450
+par thres=0, amp = 450
 
 # functions
-sg(x)=1/(1 + exp(-beta*(x-thres)))
+sg(x)=amp*(1/(1 + exp(-beta*(x-thres)))-0.5)
 fmu(x,dl)=1/(1 + exp(-mu*(x-dl)))-0.5
 
 # O=OFC, A=Amygdala, C=ACC, th=Thalamus, V=Ventral str., D=Dorsal str., P=DLPFC, dl=VTA
